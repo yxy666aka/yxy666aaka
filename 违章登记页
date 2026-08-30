@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>违章登记</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    input,textarea{
+      border:none;
+      outline:none;
+      width:100%;
+      padding:12px 14px;
+      font-size:16px;
+    }
+    .form-item{
+      border-bottom:1px solid #eee;
+    }
+    /* 只读输入框样式，灰色背景，不可编辑 */
+    .readonly-input{
+      background-color:#f8f8f8;
+      color:#666;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- 顶部标题栏 -->
+  <div class="bg-black text-white py-4 text-center">
+    <h1 class="text-xl font-medium">违章登记</h1>
+    <p class="text-xs text-gray-400 mt-1">doorwx.fzu.edu.cn</p>
+  </div>
+
+  <!-- tab 标签 -->
+  <div class="bg-white">
+    <div class="flex border-b">
+      <div class="px-6 py-3 text-blue-500 border-b-2 border-blue-500">基本信息</div>
+    </div>
+  </div>
+
+  <div class="px-4 py-4">
+    <!-- 人员信息【只读展示，不可编辑】 -->
+    <div class="mb-6">
+      <div class="flex items-center mb-2">
+        <div class="w-1 h-5 bg-blue-500 mr-2"></div>
+        <h2 class="text-base font-medium">人员信息</h2>
+      </div>
+      <div class="bg-white rounded-lg shadow-sm">
+        <input type="text" placeholder="姓名：杨晓阳" class="form-item readonly-input" readonly/>
+      </div>
+    </div>
+
+    <!-- 车辆信息【只读展示，不可编辑】 -->
+    <div class="mb-6">
+      <div class="flex items-center mb-2">
+        <div class="w-1 h-5 bg-blue-500 mr-2"></div>
+        <h2 class="text-base font-medium">车辆信息</h2>
+      </div>
+      <div class="bg-white rounded-lg shadow-sm">
+        <input type="text" placeholder="登记日期：2026/3/3" class="form-item readonly-input" readonly/>
+        <input type="text" placeholder="车辆品牌：爱咪" class="form-item readonly-input" readonly/>
+        <input type="text" placeholder="车辆型号：IMI12" class="form-item readonly-input" readonly/>
+        <input type="text" placeholder="车辆颜色：白" class="form-item readonly-input" readonly/>
+        <input type="text" placeholder="车牌号：59G22" class="form-item readonly-input" readonly/>
+        <input type="text" placeholder="车牌颜色：绿" class="form-item readonly-input" readonly/>
+      </div>
+    </div>
+
+    <!-- 违章登记【可编辑填写】 -->
+    <div class="mb-6">
+      <div class="flex items-center mb-2">
+        <div class="w-1 h-5 bg-blue-500 mr-2"></div>
+        <h2 class="text-base font-medium">违章登记 <span class="text-red-500 text-sm">(已违章0次)</span></h2>
+      </div>
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="form-item py-3 flex items-center">
+          <span class="text-red-500 mr-1">*</span>
+          <span class="mr-8">违章原因</span>
+          <span>违停</span>
+        </div>
+        <div class="form-item py-3">
+          <span class="text-red-500 mr-1">*</span>
+          <span>违章地点</span>
+          <input type="text" placeholder="" class="mt-2"/>
+        </div>
+        <div class="py-4">
+          <div class="flex items-start">
+            <span class="text-red-500 mr-1">*</span>
+            <div>
+              <span>照片</span>
+              <div class="text-blue-500 text-xs mt-1">
+                (近照示例图)<br>
+                (远照示例图)
+              </div>
+            </div>
+            <div class="ml-6 w-24 h-24 bg-gray-100 rounded flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v4"></path>
+                <path d="M10 12h4"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提交按钮 -->
+    <div class="mt-10">
+      <button class="w-full bg-blue-500 text-white py-4 rounded-lg text-lg">提交</button>
+    </div>
+  </div>
+</body>
+</html>
